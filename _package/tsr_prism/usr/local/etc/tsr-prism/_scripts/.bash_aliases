@@ -1,0 +1,5 @@
+alias restartprism='sudo systemctl restart tsr-prism'
+alias startprism='sudo systemctl start tsr-prism'
+alias stopprism='sudo systemctl stop tsr-prism'
+alias prismstatus='sudo systemctl status tsr-prism'
+alias prismstatus100='sudo systemctl status tsr-prism -n100'

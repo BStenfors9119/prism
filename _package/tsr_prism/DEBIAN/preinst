@@ -1,0 +1,18 @@
+#!/bin/bash
+set -e
+
+if [ -f /etc/systemd/system/tsr-prism.service ]; then
+    sudo systemctl stop tsr-prism
+    sudo systemctl disable tsr-prism
+    sudo rm /etc/systemd/system/tsr-prism.service
+fi
+
+if [ -f /usr/local/bin/tsr-prism ]; then
+    sudo rm /usr/local/bin/tsr-prism
+fi
+
+if [ ! -d /usr/local/etc/tsr-prism ]; then
+    sudo mkdir -p /usr/local/etc/tsr-prism
+fi
+
+exit 0

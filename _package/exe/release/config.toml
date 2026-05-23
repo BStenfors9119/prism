@@ -1,0 +1,16 @@
+[prism_config]
+api_url = "https://api.thesportsremote.com/api"
+
+[tsr_config]
+installed = false
+cert = ""
+client_name = ""
+location_name = ""
+
+[registration]
+active = true
+location_id = 9
+name = ""
+sn = ""
+url = ""
+device_type = 2

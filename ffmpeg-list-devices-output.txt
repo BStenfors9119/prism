@@ -1,0 +1,43 @@
+ffmpeg : ffmpeg version 8.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers
+At line:1 char:1
++ ffmpeg -f dshow -list_devices true -i dummy 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ffmpeg version ...mpeg developers:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  built with gcc 15.2.0 (Rev8, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls
+--enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp
+--enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype
+--enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2
+--enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-openal --enable-libgme --enable-libopenmpt
+--enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex
+--enable-libvorbis --enable-librubberband
+  libavutil      60.  8.100 / 60.  8.100
+  libavcodec     62. 11.100 / 62. 11.100
+  libavformat    62.  3.100 / 62.  3.100
+  libavdevice    62.  1.100 / 62.  1.100
+  libavfilter    11.  4.100 / 11.  4.100
+  libswscale      9.  1.100 /  9.  1.100
+  libswresample   6.  1.100 /  6.  1.100
+[dshow @ 0000020a324b3480] "Video (00-0 Pro Capture Quad HDMI)" (video)
+[dshow @ 0000020a324b3480]   Alternative name
+"@device_pnp_\\?\pci#ven_1cd7&dev_0010&subsys_00000001&rev_01#6&6ff6f28&0&00080008#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\video"
+[dshow @ 0000020a324b3480] "Video (00-1 Pro Capture Quad HDMI)" (video)
+[dshow @ 0000020a324b3480]   Alternative name
+"@device_pnp_\\?\pci#ven_1cd7&dev_0010&subsys_00010001&rev_01#6&1249f896&0&00280008#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\video"
+[dshow @ 0000020a324b3480] "Video (00-3 Pro Capture Quad HDMI)" (video)
+[dshow @ 0000020a324b3480]   Alternative name
+"@device_pnp_\\?\pci#ven_1cd7&dev_0010&subsys_00030001&rev_01#6&1d948204&0&00480008#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\video"
+[dshow @ 0000020a324b3480] "Video (00-2 Pro Capture Quad HDMI)" (video)
+[dshow @ 0000020a324b3480]   Alternative name
+"@device_pnp_\\?\pci#ven_1cd7&dev_0010&subsys_00020001&rev_01#6&2c75f8ac&0&00380008#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\video"
+[dshow @ 0000020a324b3480] "Audio (00-3 Pro Capture Quad HDMI)" (audio)
+[dshow @ 0000020a324b3480]   Alternative name "@device_cm_{33D9A762-90C8-11D0-BD43-00A0C911CE86}\wave_{BDE4C1F1-7A5B-4BB1-9CE9-847E9080D8A4}"
+[dshow @ 0000020a324b3480] "Audio (00-1 Pro Capture Quad HDMI)" (audio)
+[dshow @ 0000020a324b3480]   Alternative name "@device_cm_{33D9A762-90C8-11D0-BD43-00A0C911CE86}\wave_{09E33043-9F92-4656-885E-ED6FD542F1DF}"
+[dshow @ 0000020a324b3480] "Audio (00-0 Pro Capture Quad HDMI)" (audio)
+[dshow @ 0000020a324b3480]   Alternative name "@device_cm_{33D9A762-90C8-11D0-BD43-00A0C911CE86}\wave_{171B1850-4916-41F7-A52E-6B18433890A1}"
+[dshow @ 0000020a324b3480] "Audio (00-2 Pro Capture Quad HDMI)" (audio)
+[dshow @ 0000020a324b3480]   Alternative name "@device_cm_{33D9A762-90C8-11D0-BD43-00A0C911CE86}\wave_{FAFC4504-FC77-4F9F-8D03-DD8ABFD6FD14}"
+Error opening input file dummy.

@@ -1,0 +1,30 @@
+[AVFilterGraph @ 000001f30b0c8680] No option name near 'disable:eval=frame'
+[AVFilterGraph @ 000001f30b0c8680] Error parsing a filter description around: ,pad=1920:1080:0:0:black[v_shrunk];
+color=c=black@1:s=240x1080:r=15,format=rgba[border_right];
+color=c=black@1:s=1920x125:r=15,format=rgba[border_bottom];
+[1:v]scale=226:477:force_original_aspect_ratio=disable[v_qr_scaled];
+[v_shrunk][border_right]overlay=1680:0:shortest=0:enable='lt(mod(t,900),125)'[v_with_right];
+[v_with_right][v_qr_scaled]overlay=1680+(240-w)/2:0:shortest=0:enable='lt(mod(t,900),125)'[v_with_right_image];
+[v_with_right_image][border_bottom]overlay=0:(1080-125):shortest=0:enable='lt(mod(t,900),125)'[v_with_borders];
+[v_with_borders]drawtext=textfile=C:\Program Files\TSR Prism\_data\ads\ad_pipe_2222.txt:fontfile=C\\:/Windows/Fonts/arial.ttf:fontcolor=white:fontsize==(h-line_h)+='w-mod((mod(t,900))*75\,w+tw)':reload=5:enable='lt(mod(t,900),125)'[v_with_ticker];
+[v_with_ticker]zmq=bind_address='tcp://127.0.0.1:5555'[outv]
+[AVFilterGraph @ 000001f30b0c8680] Error parsing filterchain '[0:v]format=rgb24,scale='if(lt(mod(t,900),5),1920-240*((mod(t,900))/5),if(lt(mod(t,900),125),1920-240,if(lt(mod(t,900),125),(1920-240)+240*(((mod(t,900))-125)/5),1920)))':if(lt(mod(t,900),5),1080-125*((mod(t,900))/5),if(lt(mod(t,900),125),1080-125,if(lt(mod(t,900),125),(1080-125)+125*(((mod(t,900))-125)/5),1080))):force_original_aspect_ratio=disable:eval=frame,pad=1920:1080:0:0:black[v_shrunk];
+color=c=black@1:s=240x1080:r=15,format=rgba[border_right];
+color=c=black@1:s=1920x125:r=15,format=rgba[border_bottom];
+[1:v]scale=226:477:force_original_aspect_ratio=disable[v_qr_scaled];
+[v_shrunk][border_right]overlay=1680:0:shortest=0:enable='lt(mod(t,900),125)'[v_with_right];
+[v_with_right][v_qr_scaled]overlay=1680+(240-w)/2:0:shortest=0:enable='lt(mod(t,900),125)'[v_with_right_image];
+[v_with_right_image][border_bottom]overlay=0:(1080-125):shortest=0:enable='lt(mod(t,900),125)'[v_with_borders];
+[v_with_borders]drawtext=textfile=C:\Program Files\TSR Prism\_data\ads\ad_pipe_2222.txt:fontfile=C\\:/Windows/Fonts/arial.ttf:fontcolor=white:fontsize==(h-line_h)+='w-mod((mod(t,900))*75\,w+tw)':reload=5:enable='lt(mod(t,900),125)'[v_with_ticker];
+[v_with_ticker]zmq=bind_address='tcp://127.0.0.1:5555'[outv]' around: ,pad=1920:1080:0:0:black[v_shrunk];
+color=c=black@1:s=240x1080:r=15,format=rgba[border_right];
+color=c=black@1:s=1920x125:r=15,format=rgba[border_bottom];
+[1:v]scale=226:477:force_original_aspect_ratio=disable[v_qr_scaled];
+[v_shrunk][border_right]overlay=1680:0:shortest=0:enable='lt(mod(t,900),125)'[v_with_right];
+[v_with_right][v_qr_scaled]overlay=1680+(240-w)/2:0:shortest=0:enable='lt(mod(t,900),125)'[v_with_right_image];
+[v_with_right_image][border_bottom]overlay=0:(1080-125):shortest=0:enable='lt(mod(t,900),125)'[v_with_borders];
+[v_with_borders]drawtext=textfile=C:\Program Files\TSR Prism\_data\ads\ad_pipe_2222.txt:fontfile=C\\:/Windows/Fonts/arial.ttf:fontcolor=white:fontsize==(h-line_h)+='w-mod((mod(t,900))*75\,w+tw)':reload=5:enable='lt(mod(t,900),125)'[v_with_ticker];
+[v_with_ticker]zmq=bind_address='tcp://127.0.0.1:5555'[outv]
+Error : Invalid argument
+
+Exiting with exit code -22

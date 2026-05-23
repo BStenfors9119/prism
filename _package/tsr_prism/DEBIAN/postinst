@@ -1,0 +1,44 @@
+#!/bin/bash
+echo "Installing TSR Prism dependencies"
+
+# Define the source file
+SOURCE_FILE="/usr/local/etc/tsr-prism/_scripts/.bash_aliases"
+
+# Check if the source file exists
+if [ ! -f "$SOURCE_FILE" ]; then
+  echo "Error: $SOURCE_FILE not found" >&2
+  exit 1
+fi
+
+## Determine the target user (e.g., the user running the package installation)
+## If SUDO_USER is set (e.g., user ran 'sudo dpkg -i'), use that; otherwise, assume root
+#if [ -n "$SUDO_USER" ] && [ "$SUDO_USER" != "root" ]; then
+#  TARGET_USER="$SUDO_USER"
+#else
+#  # Fallback to a specific user or skip user-specific installation
+#  TARGET_USER="nobody" # Replace with a default user if needed, or exit
+#  echo "Warning: No valid user detected, skipping .bash_aliases installation" >&2
+#  exit 0
+#fi
+
+# Get the target user's home directory
+TARGET_HOME=$(getent passwd "tsruser" | cut -d: -f6)
+if [ -z "$TARGET_HOME" ] || [ ! -d "$TARGET_HOME" ]; then
+  echo "Error: Home directory for $TARGET_USER not found" >&2
+  exit 1
+fi
+
+# Define the target file
+TARGET_FILE="$TARGET_HOME/.bash_aliases"
+
+# Move or copy the file (copy preserves the original for other users)
+cp -f "$SOURCE_FILE" "$TARGET_FILE"
+
+# Set appropriate ownership and permissions
+chown "tsruser:tsruser" "$TARGET_FILE"
+chmod 644 "$TARGET_FILE"
+
+chmod u+rxw /etc/systemd/system/tsr-prism.service
+systemctl enable tsr-prism
+systemctl start tsr-prism
+

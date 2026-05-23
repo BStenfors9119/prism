@@ -1,0 +1,8 @@
+Package: tsr-prism
+Version: 0.6.69
+Section: base
+Priority: optional
+Architecture: amd64
+Maintainer: SodaPop Admin <Admin@SodaPopSystems.com>
+Description: TSR Prism application
+
