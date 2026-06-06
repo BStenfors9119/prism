@@ -1,0 +1,3 @@
+mkdir "C:\Program Files\TSR Prism\_data\hls\Flipster\live\beam" -Force
+
+& ffmpeg.exe -loglevel info -rw_timeout 5000000 -i rtmp://10.24.3.7:<rtmp_port>/live/test -c copy -f hls -hls_time 2 -hls_list_size 6 -hls_flags delete_segments+append_list+omit_endlist -hls_segment_type mpegts -hls_segment_filename "C:\Program Files\TSR Prism\_data\hls\Flipster\live\beam\seg%05d.ts" "C:\Program Files\TSR Prism\_data\hls\Flipster\live\beam\index.m3u8"

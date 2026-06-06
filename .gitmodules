@@ -1,0 +1,6 @@
+[submodule "beam-manager"]
+	path = beam-manager
+	url = git@github.com:BStenfors9119/tsr-beam-manager.git
+[submodule "core"]
+	path = core
+	url = git@github.com:Bstenfors9119/rustic-tsr-prism.git
