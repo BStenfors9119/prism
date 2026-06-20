@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Checks and opens firewall ports for incoming TCP connections on Windows.
 

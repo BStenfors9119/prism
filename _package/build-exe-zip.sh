@@ -9,12 +9,22 @@ if [ -z "$BUILD_TYPE" ]; then
 fi
 # Build the executable and zip it up for distribution
 set -e
+
+# Statically link the MSVC C runtime (libcmt /MT) into core.exe / beam-manager.exe
+# so they run on a fresh Windows box with NO Visual C++ redistributable installed.
+# Without this the dynamic build needs vcruntime140*.dll and the loader kills the
+# process before main() with STATUS_DLL_NOT_FOUND (exit code 0xC0000135 / -1073741515).
+# NOTE: verify it took effect with `dumpbin /dependents core.exe` on a Windows box —
+# vcruntime140.dll should NOT be listed. If cargo-xwin overrides this, fall back to
+# shipping vcruntime140.dll + vcruntime140_1.dll + msvcp140.dll in _deps/.
+export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }-C target-feature=+crt-static"
+
 # Build the executable
 if [ "$BUILD" == "y" ]; then
   if [ "$BUILD_TYPE" == "debug" ]; then
       echo "Building debug version..."
       OPUS_NO_PKG_CONFIG=1 OPUS_STATIC=1 cargo xwin build --target x86_64-pc-windows-msvc
-    elif [ "$BUILD" == "release" ]; then
+    elif [ "$BUILD_TYPE" == "release" ]; then
       echo "Building release version..."
       OPUS_NO_PKG_CONFIG=1 OPUS_STATIC=1 cargo xwin build --target x86_64-pc-windows-msvc --release
     fi

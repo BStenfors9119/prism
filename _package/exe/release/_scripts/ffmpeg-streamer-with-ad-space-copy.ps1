@@ -1,4 +1,4 @@
-param (
+﻿param (
     [Parameter(Mandatory=$true)][string]$ServerIP,
     [Parameter(Mandatory=$true)][string]$ServerPort,
     [Parameter(Mandatory=$true)][string]$VideoInput,

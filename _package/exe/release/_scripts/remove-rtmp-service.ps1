@@ -1,4 +1,4 @@
-# ========================================================
+﻿# ========================================================
 # Remove-TSR-RTMP-Service.ps1
 # Removes a service installed with NSSM
 # Usage: .\Remove-TSR-RTMP-Service.ps1 "Service Name"

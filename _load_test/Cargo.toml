@@ -1,0 +1,22 @@
+[package]
+name = "tsr-loadtest"
+version = "0.1.0"
+edition = "2024"
+description = "TSR PRISM load-testing toolkit — swarms of real WebSocket beam clients for venue stress testing"
+publish = false
+
+[[bin]]
+name = "beam-load"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1.43", features = ["full"] }
+tokio-tungstenite = "0.26.1"
+futures = "0.3.31"
+clap = { version = "4", features = ["derive"] }
+chrono = "0.4.39"
+
+[profile.release]
+# Many lightweight client tasks; favor a fast, lean binary.
+opt-level = 3
+lto = "thin"

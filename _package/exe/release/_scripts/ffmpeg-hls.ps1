@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Remux the live RTMP beam into browser-playable HLS (Windows port of
     ffmpeg-hls.sh).

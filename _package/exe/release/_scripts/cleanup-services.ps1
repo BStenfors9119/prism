@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Cleanup script: Stops and deletes all TSR Prism related services.
 

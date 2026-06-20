@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Checks and opens inbound TCP ports in Windows Defender Firewall.
 

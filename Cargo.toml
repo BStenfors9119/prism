@@ -1,3 +1,5 @@
 [workspace]
 resolver = "3"
 members = ["core", "beam-manager"]
+# _load_test is a standalone load-testing toolkit, not part of the PRISM build/deploy.
+exclude = ["_load_test"]

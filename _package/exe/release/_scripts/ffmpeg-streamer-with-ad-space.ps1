@@ -1,4 +1,4 @@
-param (
+﻿param (
     [Parameter(Mandatory=$true)][string]$ServerIP,
     [Parameter(Mandatory=$true)][string]$ServerPort,
     [Parameter(Mandatory=$true)][string]$VideoInput,
@@ -205,6 +205,20 @@ if ($MediaType -eq "1") {
     # baked into the encode). One combined input = one graph, one clock.
     # -audio_buffer_size 80: dshow's default audio buffering is ~500ms chunks;
     # 80ms keeps audio delivery smooth and timestamps honest.
+    # GENERATION LOSS: this is the FIRST of two encodes — the muxer re-encodes
+    # this stream per-receiver (720p12). Anything this pass throws away (blocking
+    # on a fast play) gets baked in and then amplified by the second encode. So
+    # keep this pass near visually-lossless: crf 18 (was 22) + 12M ceiling (was
+    # 8M) gives the muxer a clean source. The RTMP hop is loopback, so the extra
+    # bitrate is free local bandwidth, not network. bf 3 (was 0) adds a few frames
+    # of reorder latency — fine for a bar TV — and the better compression frees
+    # bits for motion. preset stays `faster`: this pass also runs the heavy
+    # ad-overlay filtergraph in realtime, so don't go slower without watching the
+    # warning log for "real-time buffer too full ... frame dropped!" (try `medium`
+    # only if it stays clean).
+    # NOTE: keep comments OUT of the backtick-continued command below — a comment
+    # between `-continued lines breaks the continuation and ffmpeg gets a truncated
+    # arg list (unconnected [vout], "-c: not recognized").
     & $FFMPEG -loglevel $LogLevel `
         -y `
         -rtbufsize 200M `
@@ -218,8 +232,8 @@ if ($MediaType -eq "1") {
         -filter_complex $FilterComplex `
         -map "[vout]" `
         -map "[aout]" `
-        -c:v libx264 -crf 22 `
-        -maxrate 8M -bufsize 16M -g 90 -bf 0 -threads 0 `
+        -c:v libx264 -crf 18 `
+        -maxrate 12M -bufsize 24M -g 90 -bf 3 -threads 0 `
         -preset faster `
         -c:a aac -b:a 64k -ar 22050 -flags +global_header `
         -r 30 `

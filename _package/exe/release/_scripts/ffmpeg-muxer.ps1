@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     FFmpeg muxer script that pulls from an RTMP server, applies processing, and outputs to stdout (pipe:1).
 
@@ -31,14 +31,31 @@ Write-Host "Starting FFmpeg muxer for RTMP: $RtmpServer"
 # NOTE: This is a faithful port of the known-good Linux muxer (ffmpeg-muxer.sh)
 # that drove up to 9 in-sync receivers, with only the VAAPI hwaccel removed (the
 # 14900K decodes 1080p H.264 in software trivially). The key restored settings:
-#   -r 12        : Pi Zero W / Zero 2 W play via cvlc = SOFTWARE decode. They
-#                  cannot sustain 1080p30; 12fps is what kept them smooth before.
-#                  This is the single most important value here.
-#   -g 30 -bf 1  : 2.5s GOP at 12fps instead of a 3s GOP of 90 frames.
-#   yadif        : deinterlace (Magewell HDMI capture of broadcast is often 1080i).
-#   maxrate 6M / bufsize 12M (VBV ~2s): the old 4M cap starved fast motion at
-#   crf 20 -> visible pixelation when players run. lanczos = sharper downscale.
-#   preset faster: better quality/bit than veryfast; trivial for the i9 at 720p12.
+#   -r 18        : MOTION-SMOOTHNESS TEST (12 -> 15 -> 18). The Pis play via
+#                  cvlc = SOFTWARE decode and can't sustain 1080p30; 12fps was
+#                  the safe cap, but low fps is the main cause of "fast motion
+#                  looks blurry" (a ball/pan jumps far between frames). 15 ran
+#                  clean on a Zero 2 W; 18 is the next step. ~18-20 is roughly
+#                  the 720p software-decode ceiling for the quad-core Zero 2 W —
+#                  past that needs HARDWARE decode (beam_config.extra_args,
+#                  --avcodec-hw). Validate: restart a beam, watch cvlc CPU and a
+#                  fast play for stutter/dropped frames (drop_late_frames=true
+#                  drops rather than lags). If it stutters, drop back to 15. Any
+#                  single-core Zero W will not handle 18 — keep those at 12-15.
+#   -g 30 -bf 3 -refs 3 : 2.5s GOP at 12fps; 3 B-frames + 3 ref frames free up
+#                  bits for fast motion (was bf 1). Tiny extra latency, fine for
+#                  a bar TV. x264-params rc-lookahead=30:aq-mode=3 lets the rate
+#                  control see a full GOP ahead and biases bits toward the
+#                  high-motion, high-variance regions that were blocking up.
+#   bwdif        : deinterlace (Magewell HDMI capture of broadcast is often
+#                  1080i). bwdif replaces yadif — markedly better on fast motion
+#                  (yadif left comb/smear on quick action). Same trivial cost.
+#   maxrate 8M / bufsize 16M (VBV ~2s): raised from 6M — the 6M cap was still
+#   clipping fast-motion peaks at crf 20 -> visible pixelation/blocking on quick
+#   plays. lanczos = sharper downscale. (Costs a little Pi decode + LAN bw across
+#   the fan-out; back off toward 6M if a weak receiver starts dropping frames.)
+#   preset slow: much better motion estimation than faster -> sharper fast action
+#   at the same bitrate. Trivial for the i9 at 720p12 (huge headroom here).
 #
 # A/V SYNC: this stage is deliberately NEUTRAL. The old `setpts=PTS+0.25/TB`
 # here delayed VIDEO by 250ms — with an audio-leads-video skew that made the
@@ -63,11 +80,12 @@ Write-Host "Starting FFmpeg muxer for RTMP: $RtmpServer"
     -i "$RtmpServer/live/test" `
     -map 0:v:0 -map 0:a:0 `
     -c:v libx264 -crf 20 `
-    -maxrate 6M -bufsize 12M `
-    -preset faster -g 30 -bf 1 `
+    -maxrate 8M -bufsize 16M `
+    -preset slow -g 30 -bf 3 -refs 3 `
+    -x264-params "rc-lookahead=30:aq-mode=3" `
     -c:a aac -b:a 32k -ar 16000 -ac 1 `
-    -r 12 `
-    -vf "yadif=1,scale=1280:720:flags=lanczos" `
+    -r 18 `
+    -vf "bwdif=1,scale=1280:720:flags=lanczos" `
     -max_delay 300000 `
     -f mpegts `
     pipe:1
